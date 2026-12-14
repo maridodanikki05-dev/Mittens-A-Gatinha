@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mittens 3D Interativa</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="palco-3d">
+      <canvas id="canvas-3d"></canvas>
+
+      <div class="barra-topo">
+        <div class="grupo-topo">
+          <div class="selo-titulo">
+            <span>🐱 Mittens 3D</span>
+            <span class="sub" id="resumo-estado">Neutra • Ociosa • Saciedade 72%</span>
+          </div>
+        </div>
+        <div class="grupo-topo">
+          <button type="button" class="btn-topo" id="btn-recentrar" title="Recentrar câmera">🎯 Recentrar</button>
+          <button type="button" class="btn-topo" id="btn-tema" title="Alternar tema">🌓 Tema</button>
+        </div>
+      </div>
+
+      <div id="balao-fala" role="status" aria-live="polite">Miau!</div>
+      <div id="aviso-erro"></div>
+      <div class="dica-camara">Arraste/toque 360° • Roda/pinça zoom • Duplo clique recentra</div>
+    </div>
+
+    <div id="doca-controlos">
+      <div class="barra-abas" role="tablist">
+        <button type="button" class="aba-btn ativa" data-aba="emocoes">🎭 Emoções e Animações</button>
+        <button type="button" class="aba-btn" data-aba="olhar">👀 Olhar</button>
+        <button type="button" class="aba-btn" data-aba="alimentacao">🍖 Alimentação</button>
+        <button type="button" class="aba-btn" data-aba="xadrez">♟️ Xadrez 3D</button>
+        <button type="button" class="aba-btn" data-aba="voz">🗣️ Voz / Lip-Sync</button>
+      </div>
+
+      <div class="secao-aba ativa" id="secao-emocoes">
+        <div class="cartao-controle" style="margin-bottom:6px;">
+          <div class="linha-rotulo"><span>Expressão Facial</span></div>
+          <div class="grade-botoes" id="botoes-emocoes"></div>
+        </div>
+        <div class="cartao-controle">
+          <div class="linha-rotulo"><span>Animações e Ações</span></div>
+          <div class="grade-botoes" id="botoes-animacoes"></div>
+        </div>
+      </div>
+
+      <div class="secao-aba" id="secao-olhar">
+        <div class="cartao-controle">
+          <div class="linha-rotulo">
+            <span>Direção e Seguimento do Olhar</span>
+            <span id="modo-olhar-atual">Seguir Cursor</span>
+          </div>
+          <div class="grade-botoes" id="botoes-olhar"></div>
+        </div>
+      </div>
+
+      <div class="secao-aba" id="secao-alimentacao">
+        <div class="cartao-controle">
+          <div class="linha-rotulo">
+            <span>Saciedade da Mittens</span>
+            <span id="valor-saciedade">72%</span>
+          </div>
+          <div class="barra-saciedade">
+            <div class="barra-saciedade-preenchimento" id="barra-saciedade"></div>
+          </div>
+          <div class="grade-botoes" id="botoes-alimentos"></div>
+        </div>
+      </div>
+
+      <div class="secao-aba" id="secao-xadrez">
+        <div class="cartao-controle">
+          <div class="linha-rotulo">
+            <span>♟️ Xadrez 3D Jogável</span>
+            <span id="turno-xadrez">Visão Normal • Turno: Brancas</span>
+          </div>
+          <div class="linha-acoes">
+            <div id="info-selecao-xadrez" style="font-size:11px; font-weight:700; color:var(--suave); flex:1 1 220px;">
+              Clique em "Começar Xadrez" para focar no tabuleiro 3D e jogar contra a Mittens.
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-primario" id="btn-comecar-xadrez">▶️ Começar Xadrez</button>
+              <button type="button" class="aba-btn" id="btn-sair-xadrez" disabled>🚪 Sair do Xadrez</button>
+              <button type="button" class="aba-btn" id="btn-nova-partida-xadrez">🔄 Reiniciar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-aba" id="secao-voz">
+        <div class="cartao-controle">
+          <div class="linha-rotulo">
+            <span>Falar com Voz Grave e Lip-Sync</span>
+            <span id="estado-voz">Pronta (Voz Grave)</span>
+          </div>
+          <div class="linha-acoes">
+            <input type="text" class="entrada-voz" id="input-texto-voz" value="Miau! Olá, sou a Mittens falando com voz bem grave!" placeholder="Digite o que a Mittens deve falar..." />
+            <button type="button" class="btn-primario" id="btn-falar-texto">🗣️ Falar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
